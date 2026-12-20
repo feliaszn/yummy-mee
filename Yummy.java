@@ -1,9 +1,9 @@
 
 /*
- * DFDS 2553 Assignment 2
+ * DFDS 2553 Assignment 2 S1G1
  * Matric numbers:
- *   1. D032510384
- *   2. D032510166
+ *   1. FITRIANA FELIA KHALISA BINTI ZAILANI (D032510384)
+ *   2. NURUL 'AIN SYUHAIDAH BINTI RAMLI (D032510166)
  *
  */
 import javax.swing.*;
