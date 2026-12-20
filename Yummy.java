@@ -2,8 +2,8 @@
 /*
  * DFDS 2553 Assignment 2
  * Matric numbers:
- *   1. d032510384
- *   2. ____________
+ *   1. D032510384
+ *   2. D032510166
  *
  */
 import javax.swing.*;
@@ -114,25 +114,80 @@ public class Yummy extends JFrame
         new Yummy();
     }
 
-    // ===== PERSON B: write the 3 methods below =====
-
     // Show the price of the selected mee in tfPrice
     public void valueChanged(ListSelectionEvent e) {
-        // TODO (Person B)
-        // if (lstItem.getSelectedIndex() == 0) tfPrice.setText("6.00");
-        // continue for index 1 to 4
+        if (e.getValueIsAdjusting()) {
+            return;
+        }
+        switch (lstItem.getSelectedIndex()) {
+            case 0:
+                tfPrice.setText("6.00");
+                break;
+            case 1:
+                tfPrice.setText("6.50");
+                break;
+            case 2:
+                tfPrice.setText("5.50");
+                break;
+            case 3:
+                tfPrice.setText("6.00");
+                break;
+            case 4:
+                tfPrice.setText("5.00");
+                break;
+            default:
+                tfPrice.setText("Price");
+        }
     }
 
     // Show the selected quantity in tfQty
     public void itemStateChanged(ItemEvent e) {
-        // TODO (Person B)
-        // if (e.getSource() == rbOne) tfQty.setText("1");
-        // continue for rbTwo to rbNine
+        if (e.getStateChange() == ItemEvent.DESELECTED) {
+            return;
+        }
+        Object source = e.getSource();
+        if (source == rbOne) {
+            tfQty.setText("1");
+        } 
+        else if (source == rbTwo) {
+            tfQty.setText("2");
+        } 
+        else if (source == rbThree) {
+            tfQty.setText("3");
+        }
+        else if (source == rbFour) {
+            tfQty.setText("4");
+        } 
+        else if (source == rbFive) {
+            tfQty.setText("5");
+        } 
+        else if (source == rbSix) {
+            tfQty.setText("6");
+        } 
+        else if (source == rbSeven) {
+            tfQty.setText("7");
+        } 
+        else if (source == rbEight) {
+            tfQty.setText("8");
+        } 
+        else if (source == rbNine) {
+            tfQty.setText("9");
+        }
     }
 
     // Calculate price * quantity and show it in lblTotal
     public void actionPerformed(ActionEvent e) {
-        // TODO (Person B)
-        // parse tfPrice and tfQty, multiply, show with 2 decimals
+        if (e.getSource() != btnCalculate) {
+            return;
+        }
+        try {
+            double price = Double.parseDouble(tfPrice.getText().trim());
+            int quantity = Integer.parseInt(tfQty.getText().trim());
+            double total = price * quantity;
+            lblTotal.setText(String.format("%.2f", total));
+        } catch (NumberFormatException ex) {
+            lblTotal.setText("0.00");
+            JOptionPane.showMessageDialog(this, "Please select an item and quantity first.", "Missing Selection", JOptionPane.ERROR_MESSAGE);
+        }
     }
 }
